@@ -8,6 +8,10 @@
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141218">
     <meta name="description" content="Un gioco di gruppo di parole e ruoli segreti.">
     <title>Insider — Gioco di gruppo</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-title" content="Insider">
     <link rel="stylesheet" href="index.css">
 </head>
 <body>
@@ -248,5 +252,14 @@
 
     <script src="wordList.js"></script>
     <script src="index.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js').catch((error) => {
+                    console.error('Registrazione del service worker fallita:', error);
+                });
+            });
+        }
+    </script>
 </body>
 </html>

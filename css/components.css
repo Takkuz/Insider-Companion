@@ -1,0 +1,333 @@
+/*
+ * Reusable controls: option switches, action cards, buttons, chips, timers and status messages.
+ */
+@layer components {
+    .game-options {
+        display: grid;
+        gap: 0.25rem;
+        min-inline-size: 0;
+        margin: 0 0 clamp(1.25rem, 4vw, 1.75rem);
+        padding: 0.35rem;
+        border: 1px solid var(--outline-variant);
+        border-radius: var(--radius-control);
+        background: var(--surface-container);
+    }
+
+    .option-toggle {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        min-block-size: 3.5rem;
+        padding: 0.6rem 0.85rem;
+        border-radius: 0.75rem;
+        cursor: pointer;
+        transition: background-color var(--motion-standard);
+    }
+
+    .option-toggle:hover {
+        background: var(--surface-container-high);
+    }
+
+    .option-copy {
+        display: grid;
+        flex: 1;
+        min-inline-size: 0;
+    }
+
+    .option-title {
+        font-weight: 700;
+    }
+
+    .option-description {
+        color: var(--on-surface-variant);
+        font-size: 0.8125rem;
+        text-wrap: pretty;
+    }
+
+    /* Styled manually so the switch looks the same where the native `switch` attribute is unsupported. */
+    input[type="checkbox"][switch] {
+        --thumb: var(--outline);
+        appearance: none;
+        flex: none;
+        inline-size: 3.25rem;
+        block-size: 2rem;
+        margin: 0;
+        border: 2px solid var(--outline);
+        border-radius: 999px;
+        background: var(--surface-container-high) radial-gradient(circle, var(--thumb) 0 var(--thumb-size, 0.5rem), transparent calc(var(--thumb-size, 0.5rem) + 0.05rem)) no-repeat left center / 1.75rem 1.75rem;
+        accent-color: var(--primary);
+        cursor: pointer;
+        transition: background-color var(--motion-standard), background-position var(--motion-standard), border-color var(--motion-standard);
+    }
+
+    input[type="checkbox"][switch]:checked {
+        --thumb: var(--on-primary);
+        --thumb-size: 0.65rem;
+        border-color: var(--primary);
+        background-color: var(--primary);
+        background-position: right center;
+    }
+
+    input[type="checkbox"][switch]:focus-visible {
+        outline: 3px solid var(--focus-ring);
+        outline-offset: 3px;
+    }
+
+    .option-toggle:has(input:disabled) {
+        cursor: not-allowed;
+        opacity: 0.55;
+    }
+
+    .option-toggle:has(input:disabled):hover {
+        background: none;
+    }
+
+    input[type="checkbox"][switch]:disabled {
+        cursor: not-allowed;
+    }
+
+    .action-card {
+        display: grid;
+        grid-template-columns: 3rem minmax(0, 1fr) 1.5rem;
+        align-items: center;
+        gap: 1rem;
+        inline-size: 100%;
+        min-block-size: 6rem;
+        padding: 1rem 1.15rem;
+        border: 1px solid transparent;
+        border-radius: var(--radius-control);
+        color: var(--on-surface);
+        text-align: start;
+        cursor: pointer;
+        transition: background-color var(--motion-standard), border-color var(--motion-standard), transform var(--motion-standard), box-shadow var(--motion-standard);
+    }
+
+    .action-card--primary {
+        background: var(--primary-container);
+        color: var(--on-primary-container);
+    }
+
+    .action-card--secondary {
+        border-color: var(--outline-variant);
+        background: var(--surface-container);
+    }
+
+    .action-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 0.5rem 1.25rem var(--shadow);
+    }
+
+    .action-card--primary:hover {
+        background: color-mix(in srgb, var(--primary-container) 88%, var(--primary));
+    }
+
+    .action-card--secondary:hover {
+        background: var(--surface-container-high);
+    }
+
+    .action-icon {
+        display: grid;
+        inline-size: 3rem;
+        aspect-ratio: 1;
+        place-items: center;
+        border-radius: 1rem;
+        background: color-mix(in srgb, currentColor 10%, transparent);
+    }
+
+    .action-copy {
+        display: grid;
+        gap: 0.15rem;
+        min-inline-size: 0;
+    }
+
+    .action-title {
+        font-size: 1.05rem;
+        font-weight: 700;
+    }
+
+    .action-arrow {
+        justify-self: end;
+    }
+
+    .icon-button,
+    .count-button {
+        display: grid;
+        flex: none;
+        min-inline-size: 3rem;
+        min-block-size: 3rem;
+        place-items: center;
+        padding: 0;
+        border: 1px solid var(--outline-variant);
+        border-radius: 50%;
+        background: var(--surface-container);
+        color: var(--on-surface);
+        cursor: pointer;
+        transition: background-color var(--motion-standard), transform var(--motion-standard);
+    }
+
+    .icon-button:hover,
+    .count-button:hover:not(:disabled) {
+        background: var(--surface-container-high);
+    }
+
+    .icon-button:active,
+    .count-button:active:not(:disabled) {
+        transform: scale(0.96);
+    }
+
+    .count-button {
+        font-size: 1.4rem;
+    }
+
+    .count-button:disabled {
+        border-color: var(--outline-variant);
+        background: var(--surface);
+        color: var(--outline);
+        cursor: not-allowed;
+    }
+
+    .filled-button {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        min-block-size: 3.25rem;
+        padding: 0.7rem 1.35rem;
+        border: 0;
+        border-radius: 999px;
+        background: var(--primary);
+        color: var(--on-primary);
+        font-size: 0.95rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background-color var(--motion-standard), box-shadow var(--motion-standard), transform var(--motion-standard);
+    }
+
+    .filled-button:hover:not(:disabled) {
+        box-shadow: 0 0.35rem 0.9rem var(--shadow);
+        transform: translateY(-1px);
+    }
+
+    .filled-button:active:not(:disabled) {
+        transform: translateY(0);
+    }
+
+    .role-button {
+        inline-size: min(100%, 22rem);
+    }
+
+    .filled-button:disabled {
+        background: var(--surface-container-high);
+        color: var(--on-surface-variant);
+        cursor: not-allowed;
+    }
+
+    .time-chip {
+        flex: none;
+        margin-inline-start: auto;
+        padding: 0.45rem 0.8rem;
+        border-radius: 999px;
+        background: var(--secondary-container);
+        color: var(--on-secondary-container);
+        font-size: 0.8125rem;
+        font-weight: 700;
+    }
+
+    .word-team,
+    .role-team {
+        justify-self: center;
+        padding: 0.35rem 0.85rem;
+        border-radius: 999px;
+        background: var(--secondary-container);
+        color: var(--on-secondary-container);
+        font-size: 0.8125rem;
+        font-weight: 750;
+        letter-spacing: 0.04em;
+    }
+
+    .word-team {
+        display: block;
+        inline-size: fit-content;
+        margin: 0 auto 1rem;
+    }
+
+    .verdict-actions {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+        gap: 0.75rem;
+        inline-size: min(100%, 28rem);
+        margin: 1.5rem auto 0;
+    }
+
+    .game-footer {
+        padding: 1.15rem 1.25rem;
+        border-radius: var(--radius-control);
+        background: var(--surface-container);
+    }
+
+    .timer {
+        display: grid;
+        gap: 0.75rem;
+    }
+
+    .timer-label {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-size: 0.9rem;
+        font-weight: 600;
+    }
+
+    .timer-icon {
+        display: grid;
+        flex: none;
+        color: var(--primary);
+    }
+
+    .timer-label strong {
+        margin-inline-start: auto;
+        font-size: 1rem;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .timer progress {
+        appearance: none;
+        inline-size: 100%;
+        block-size: 1rem;
+        overflow: clip;
+        border: 0 solid;
+        border-radius: 999px;
+        background: var(--surface-container-high);
+        accent-color: var(--primary);
+    }
+
+    .timer progress::-webkit-progress-bar {
+        border-radius: 999px;
+        background: var(--surface-container-high);
+    }
+
+    .timer progress::-webkit-progress-value {
+        border-radius: 999px;
+        background: var(--primary);
+        transition: inline-size 120ms linear;
+    }
+
+    .timer progress::-moz-progress-bar {
+        border-radius: 999px;
+        background: var(--primary);
+    }
+
+    .audio-status,
+    .player-status {
+        margin: 0.85rem 0 0;
+        color: var(--on-surface-variant);
+        font-size: 0.875rem;
+        text-wrap: pretty;
+    }
+
+    .player-status {
+        padding: 0.9rem 1rem;
+        border-inline-start: 3px solid var(--primary);
+        border-radius: 0 0.75rem 0.75rem 0;
+        background: var(--surface-container);
+    }
+}

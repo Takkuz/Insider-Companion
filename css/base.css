@@ -1,0 +1,62 @@
+/*
+ * Element defaults and generic utilities shared by every screen.
+ */
+@layer base {
+    body {
+        min-block-size: 100vh;
+        min-block-size: 100dvh;
+        margin: 0;
+        padding-block: max(1.25rem, env(safe-area-inset-top, 0px)) max(1rem, env(safe-area-inset-bottom, 0px));
+        padding-inline: max(1rem, env(safe-area-inset-left, 0px)) max(1rem, env(safe-area-inset-right, 0px));
+        background-color: var(--page);
+        background-image: radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--primary-container) 55%, transparent), transparent 34rem);
+        color: var(--on-surface);
+        font-family: "Google Sans", "Roboto", "Segoe UI", system-ui, sans-serif;
+        line-height: 1.5;
+        transition: background-color var(--motion-standard), color var(--motion-standard);
+    }
+
+    [hidden] {
+        display: none !important;
+    }
+
+    button {
+        font: inherit;
+    }
+
+    button:focus-visible {
+        outline: 3px solid var(--focus-ring);
+        outline-offset: 3px;
+    }
+
+    h1 {
+        margin: 0.55rem 0 0;
+        font-size: clamp(2rem, 1.4rem + 2.5vw, 3.25rem);
+        font-weight: 650;
+        letter-spacing: -0.045em;
+        line-height: 1.1;
+        text-wrap: balance;
+    }
+
+    .eyebrow {
+        display: inline-block;
+        color: var(--primary);
+        font-size: 0.72rem;
+        font-weight: 750;
+        letter-spacing: 0.14em;
+        line-height: 1.4;
+    }
+
+    .visually-hidden {
+        position: absolute;
+        inline-size: 1px;
+        block-size: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        clip-path: inset(50%);
+        white-space: nowrap;
+        border: 0;
+    }
+}

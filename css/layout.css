@@ -1,0 +1,91 @@
+/*
+ * App shell: frame, brand header, screen cards and their headers.
+ */
+@layer layout {
+    .app-frame {
+        display: grid;
+        gap: clamp(1.25rem, 3vw, 2rem);
+        inline-size: min(100%, 48rem);
+        margin-inline: auto;
+    }
+
+    .app-brand {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        padding-inline: 0.35rem;
+    }
+
+    .brand-mark {
+        display: grid;
+        flex: none;
+        inline-size: 2.5rem;
+        aspect-ratio: 1;
+        place-items: center;
+        border-radius: 0.9rem;
+        background: var(--primary);
+        color: var(--on-primary);
+    }
+
+    .brand-name {
+        font-size: 0.9rem;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+    }
+
+    .brand-divider {
+        inline-size: 1px;
+        block-size: 1.2rem;
+        margin-inline: 0.15rem;
+        background: var(--outline-variant);
+    }
+
+    .brand-caption {
+        color: var(--on-surface-variant);
+        font-size: 0.8125rem;
+    }
+
+    .app-main {
+        min-inline-size: 0;
+    }
+
+    .screen {
+        min-inline-size: 0;
+        padding: clamp(1.35rem, 5vw, 3rem);
+        border: 1px solid color-mix(in srgb, var(--outline-variant) 72%, transparent);
+        border-radius: var(--radius-card);
+        background: var(--surface);
+        box-shadow: 0 1.25rem 3.5rem var(--shadow);
+    }
+
+    .screen-header {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        min-inline-size: 0;
+        margin-block-end: clamp(1.5rem, 4vw, 2rem);
+    }
+
+    .screen-heading {
+        min-inline-size: 0;
+        flex: 1;
+    }
+
+    .screen-heading h1 {
+        margin-block-start: 0.2rem;
+        font-size: clamp(1.65rem, 1.25rem + 1.8vw, 2.25rem);
+    }
+
+    .screen-description {
+        max-inline-size: 34rem;
+        margin: -0.75rem 0 1.5rem;
+        color: var(--on-surface-variant);
+        font-size: 1rem;
+        text-wrap: pretty;
+    }
+
+    .home-actions {
+        display: grid;
+        gap: 0.875rem;
+    }
+}

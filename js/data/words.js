@@ -1,4 +1,8 @@
-const wordList = [
+/**
+ * Word pool for the "Mostra parola" round.
+ * Each entry is the secret word the Judge sees and the Insider tries to steer the group to.
+ */
+export const WORDS = Object.freeze([
   "Legge",
   "Processo",
   "Elezione",
@@ -51,7 +55,7 @@ const wordList = [
   "Tatuaggio",
   "Occhiali da sole",
   "Asciugacapelli",
-  "Pontofole",
+  "Pantofole",
   "Perla",
   "Statue dell'Isola di Pasqua",
   "Sfinge",
@@ -251,4 +255,4 @@ const wordList = [
   "Monociclo",
   "Paracadute",
   "Giostra"
-];
+]);

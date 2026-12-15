@@ -1,0 +1,39 @@
+/*
+ * Design tokens and cascade layer order.
+ * Loaded first: the @layer statement fixes the priority of every stylesheet regardless of load order.
+ */
+@layer reset, tokens, base, layout, components, screens, responsive;
+
+@layer reset {
+    *,
+    ::before,
+    ::after {
+        box-sizing: border-box;
+    }
+}
+
+@layer tokens {
+    /* Colours follow the system theme via light-dark(); color-scheme also themes native controls and scrollbars. */
+    :root {
+        color-scheme: light dark;
+        --page: light-dark(#f7f5fa, #141218);
+        --surface: light-dark(#fffbfe, #211f26);
+        --surface-container: light-dark(#f0edf4, #2b2930);
+        --surface-container-high: light-dark(#e9e5ed, #36343b);
+        --on-surface: light-dark(#1c1b1f, #e6e1e9);
+        --on-surface-variant: light-dark(#49454f, #cac4d0);
+        --outline: light-dark(#79747e, #938f99);
+        --outline-variant: light-dark(#cac4d0, #49454f);
+        --primary: light-dark(#6750a4, #d0bcff);
+        --on-primary: light-dark(#ffffff, #381e72);
+        --primary-container: light-dark(#eaddff, #4f378b);
+        --on-primary-container: light-dark(#21005d, #eaddff);
+        --secondary-container: light-dark(#e8def8, #4a4458);
+        --on-secondary-container: light-dark(#1d192b, #e8def8);
+        --shadow: light-dark(rgb(37 32 45 / 10%), rgb(0 0 0 / 28%));
+        --focus-ring: light-dark(#4f378b, #d0bcff);
+        --radius-card: 1.75rem;
+        --radius-control: 1rem;
+        --motion-standard: 180ms ease;
+    }
+}

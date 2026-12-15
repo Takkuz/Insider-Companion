@@ -1,0 +1,195 @@
+/*
+ * Screen-specific styles: word reveal, discussion timer, role assignment and restrictions.
+ */
+@layer screens {
+    .word-display {
+        display: grid;
+        grid-template-rows: minmax(2rem, auto) 1px minmax(4rem, auto);
+        align-items: center;
+        gap: clamp(1rem, 4vw, 1.5rem);
+        min-block-size: clamp(12rem, 36vw, 17rem);
+        padding: clamp(1.25rem, 5vw, 2.5rem);
+        border: 1px solid color-mix(in srgb, var(--primary) 25%, transparent);
+        border-radius: 1.5rem;
+        background: var(--primary-container);
+        color: var(--on-primary-container);
+        font-size: clamp(2rem, 1.2rem + 4vw, 3.5rem);
+        font-weight: 750;
+        letter-spacing: -0.035em;
+        line-height: 1.08;
+        overflow-wrap: anywhere;
+        text-align: center;
+        text-wrap: balance;
+    }
+
+    .word-opposite {
+        transform: rotate(180deg);
+        opacity: 0.82;
+    }
+
+    .word-display hr {
+        inline-size: 100%;
+        margin: 0;
+        border: 0;
+        border-block-start: 1px solid currentColor;
+        opacity: 0.3;
+    }
+
+    .countdown-display {
+        display: grid;
+        min-block-size: clamp(10rem, 32vw, 15rem);
+        place-items: center;
+        margin-block-end: 1.5rem;
+        border: 1px solid color-mix(in srgb, var(--primary) 25%, transparent);
+        border-radius: 1.5rem;
+        background: var(--primary-container);
+        color: var(--on-primary-container);
+        font-size: clamp(4rem, 2.5rem + 8vw, 7rem);
+        font-weight: 750;
+        font-variant-numeric: tabular-nums;
+        letter-spacing: -0.04em;
+        line-height: 1;
+        transition: background-color var(--motion-standard), color var(--motion-standard);
+    }
+
+    .countdown-finished .countdown-display {
+        background: var(--primary);
+        color: var(--on-primary);
+    }
+
+    .countdown-deciding .countdown-display,
+    .countdown-deciding .time-chip,
+    .countdown-deciding .game-footer:not(:has(.audio-status:not([hidden]))),
+    .countdown-deciding .game-footer .timer {
+        display: none;
+    }
+
+    .filled-button.countdown-action {
+        display: flex;
+        margin: 1.5rem auto 0;
+    }
+
+    .countdown-phase {
+        max-inline-size: 30rem;
+        margin: 1rem auto 0;
+        color: var(--on-surface-variant);
+        font-size: 0.95rem;
+        text-align: center;
+        text-wrap: pretty;
+    }
+
+    .countdown-finished .countdown-phase {
+        color: var(--on-surface);
+        font-weight: 700;
+    }
+
+    .game-instruction {
+        margin: 1rem 0 1.5rem;
+        color: var(--on-surface-variant);
+        font-size: 0.875rem;
+        text-align: center;
+        text-wrap: pretty;
+    }
+
+    .filled-button.word-action-button {
+        display: flex;
+        margin: 0 auto 1.5rem;
+    }
+
+    .player-setup {
+        display: grid;
+        justify-items: center;
+        gap: 1rem;
+        padding: clamp(1.15rem, 4vw, 1.75rem);
+        border-radius: 1.25rem;
+        background: var(--surface-container);
+    }
+
+    .setup-heading {
+        display: grid;
+        gap: 0.2rem;
+        text-align: center;
+    }
+
+    .setup-heading label {
+        font-weight: 700;
+    }
+
+    .setup-hint {
+        color: var(--on-surface-variant);
+        font-size: 0.8125rem;
+    }
+
+    .player-count-controls {
+        display: grid;
+        grid-template-columns: 3rem minmax(4.5rem, 6rem) 3rem;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    #playerCount {
+        display: grid;
+        min-block-size: 3.25rem;
+        place-items: center;
+        border: 1px solid var(--outline-variant);
+        border-radius: 1rem;
+        background: var(--surface);
+        color: var(--on-surface);
+        font-size: 1.35rem;
+        font-weight: 750;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .role-display {
+        display: grid;
+        align-content: center;
+        justify-items: center;
+        gap: 0.75rem;
+        min-block-size: 8rem;
+        margin-block: 1.25rem;
+        padding: 1.25rem;
+        border: 1px dashed var(--outline);
+        border-radius: 1.25rem;
+        background: var(--surface);
+        color: var(--on-surface-variant);
+        text-align: center;
+        overflow-wrap: anywhere;
+    }
+
+    .role-name {
+        font-size: clamp(1.4rem, 1rem + 2vw, 2rem);
+        font-weight: 750;
+    }
+
+    .role-description {
+        margin: 0;
+        padding-inline: 0.5rem;
+        color: var(--on-surface-variant);
+        font-size: 1rem;
+        text-align: center;
+        text-wrap: pretty;
+    }
+
+    .restriction-display {
+        border-style: solid;
+        color: var(--on-surface);
+    }
+
+    .restriction-rule {
+        color: var(--on-surface);
+        font-weight: 600;
+    }
+
+    /* Team colours stay fixed in both light and dark themes. */
+    .role-display[data-team="white"] .role-team {
+        border: 1px solid #79747e;
+        background: #ffffff;
+        color: #1c1b1f;
+    }
+
+    .role-display[data-team="black"] .role-team {
+        border: 1px solid #79747e;
+        background: #111111;
+        color: #ffffff;
+    }
+}

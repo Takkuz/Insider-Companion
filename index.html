@@ -12,7 +12,13 @@
     <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
     <meta name="apple-mobile-web-app-title" content="Insider">
-    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="css/tokens.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/screens.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <script type="module" src="js/main.js"></script>
 </head>
 <body>
     <div class="app-frame">
@@ -250,16 +256,5 @@
 
     </div>
 
-    <script src="wordList.js"></script>
-    <script src="index.js"></script>
-    <script>
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('sw.js').catch((error) => {
-                    console.error('Registrazione del service worker fallita:', error);
-                });
-            });
-        }
-    </script>
 </body>
 </html>
